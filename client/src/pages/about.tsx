@@ -1,279 +1,76 @@
-import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Building2, Users, Target, TrendingUp, CheckCircle2, Award } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import { usePageMeta } from "@/lib/usePageMeta";
 
+const work = [
+  {
+    title: "Engineering",
+    text: "Boards designed for power management in industrial and commercial battery packs.",
+    image: "facility",
+  },
+  {
+    title: "Customers",
+    text: "Support and customised boards for specific requirements.",
+    image: "team",
+  },
+  {
+    title: "Testing",
+    text: "Boards checked for reliable operation before use.",
+    image: "lab",
+  },
+];
+
+const timeline = [
+  { year: "2022", text: "Hadron Electronics is founded to build battery management systems." },
+  { year: "2023", text: "Several BMS series launch and manufacturing expands." },
+  { year: "2024", text: "Intelligent monitoring is added to the advanced boards." },
+  { year: "2025", text: "Boards are offered to customers across India." },
+];
 
 export default function About() {
-  const stats = [
-    { value: "4+", label: "Years of Excellence", icon: Award },
-    { value: "10k+", label: "BMS Units Deployed", icon: TrendingUp },
-    { value: "50+", label: "Satisfied Customers", icon: Users },
-    { value: "100%", label: "Made in India", icon: Target },
-  ];
-
-  const timeline = [
-    {
-      year: "2022",
-      title: "Foundation",
-      description: "Hadron Electronics established with a vision to provide best-in-class battery management technology.",
-    },
-    {
-      year: "2023",
-      title: "Expansion",
-      description: "Launched multiple BMS series and expanded manufacturing capabilities to meet growing demand.",
-    },
-    {
-      year: "2024",
-      title: "Innovation",
-      description: "Introduced intelligent monitoring systems in advanced BMS solutions.",
-    },
-    {
-      year: "2025",
-      title: "Nation-wide Reach",
-      description: "Serving customers across 15+ states with cutting-edge battery management technology.",
-    },
-  ];
-
-  const values = [
-    {
-      icon: Building2,
-      title: "Engineering Excellence",
-      description: "Precision-engineered solutions built on decades of expertise in power management.",
-      image: "/attached_assets/generated_images/Manufacturing_facility_photo_b940c29e.png",
-    },
-    {
-      icon: Users,
-      title: "Customer-Centric",
-      description: "Dedicated support and customized solutions to meet unique industrial requirements.",
-      image: "/attached_assets/generated_images/Team_collaboration_photo_8f74708a.png",
-    },
-    {
-      icon: CheckCircle2,
-      title: "Quality Assurance",
-      description: "Rigorous testing protocols ensuring reliability in mission-critical applications.",
-      image: "/attached_assets/generated_images/labtest.png",
-    },
-  ];
+  usePageMeta(
+    "About",
+    "Hadron Electronics built battery management systems in Rewari, Haryana, India.",
+  );
 
   return (
-    <div className="min-h-[calc(100vh-4rem)]">
-      {/* Hero Section */}
-      <div className="relative py-24 md:py-32 overflow-hidden border-b">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-primary/5" />
-        <motion.div
-          className="absolute top-20 right-20 w-96 h-96 bg-primary/20 dark:bg-primary/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <Badge className="mb-6 bg-primary/10 text-primary border-primary/20">About Hadron Electronics</Badge>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-foreground mb-6" data-testid="text-about-title">
-              Powering Innovation in
-              <span className="text-primary"> Battery Management</span>
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              
-            </p>
-          </motion.div>
+    <>
+      <PageHeader title="About Hadron">
+        Hadron Electronics was based in Rewari, Haryana. It built battery
+        management systems for industrial and commercial use.
+      </PageHeader>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
-          >
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <motion.div
-                  key={index}
-                  whileHover={{ y: -5 }}
-                  className="group"
-                >
-                  <Card className="border-2 hover:border-primary/50 transition-all">
-                    <CardContent className="p-6 text-center space-y-2">
-                      <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                        <Icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="text-3xl md:text-4xl font-heading font-bold text-primary">{stat.value}</div>
-                      <div className="text-sm text-muted-foreground">{stat.label}</div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Mission Section */}
-      <section className="py-20 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
-              Our Mission
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              To empower industries with world-class battery management solutions that ensure safety, 
-              efficiency, and reliability. We're committed to driving the transition to sustainable 
-              energy through cutting-edge technology and uncompromising quality.
-            </p>
-          </motion.div>
-
-          {/* Values Grid */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ y: -8 }}
-                  className="group"
-                >
-                  <Card className="h-full border-2 hover:border-primary/50 transition-all overflow-hidden">
-                    <div className="aspect-video overflow-hidden bg-muted">
-                      <img
-                        src={value.image}
-                        alt={value.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <CardContent className="p-6 space-y-3">
-                      <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/70 rounded-xl flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-xl font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {value.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {value.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+      <section className="shell pb-20">
+        <h2 className="sr-only">What Hadron did</h2>
+        <ul className="grid gap-x-5 gap-y-10 md:grid-cols-3">
+          {work.map(({ title, text, image }) => (
+            <li key={title}>
+              <img
+                src={`/images/photos/${image}.webp`}
+                alt=""
+                loading="lazy"
+                className="aspect-[3/2] w-full rounded border border-line object-cover"
+              />
+              <h3 className="mt-5 text-lg font-medium">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="label mt-8">Photos are illustrative.</p>
       </section>
 
-      {/* Timeline Section */}
-      <section className="py-20 md:py-24 bg-muted/30 dark:bg-muted/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              Our Journey
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Four years of innovation, growth, and excellence in battery management technology.
-            </p>
-          </motion.div>
-
-          <div className="relative">
-            {/* Timeline line - hidden on mobile */}
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-primary/20" />
-
-            <div className="space-y-12 md:space-y-16">
-              {timeline.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`relative grid md:grid-cols-2 gap-8 items-center ${
-                    index % 2 === 0 ? "" : "md:flex-row-reverse"
-                  }`}
-                >
-                  {/* Content */}
-                  <div className={`${index % 2 === 0 ? "md:text-right" : "md:col-start-2"}`}>
-                    <Card className="border-2 hover:border-primary/50 transition-all">
-                      <CardContent className="p-6 md:p-8">
-                        <div className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">
-                          {item.year}
-                        </div>
-                        <h3 className="text-2xl font-heading font-bold text-foreground mb-3">
-                          {item.title}
-                        </h3>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {item.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  {/* Timeline dot - centered on desktop */}
-                  <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background shadow-lg" />
-                </motion.div>
-              ))}
-            </div>
-          </div>
+      <section className="border-t border-line">
+        <div className="shell py-16 sm:py-20">
+          <h2 className="text-3xl">Timeline</h2>
+          <ol className="mt-8 border-t border-line">
+            {timeline.map(({ year, text }) => (
+              <li key={year} className="flex gap-8 border-b border-line py-5 sm:gap-16">
+                <span className="font-mono text-signal">{year}</span>
+                <span className="text-muted">{text}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      {/* Quote Section */}
-      <section className="py-20 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-background">
-              <CardContent className="p-8 md:p-12">
-                <div className="text-primary text-6xl font-serif mb-6">"</div>
-                <blockquote className="text-xl md:text-2xl font-medium text-foreground leading-relaxed mb-8">
-                  At Hadron Electronics, we don't just manufacture battery management systems - 
-                  we engineer solutions that power the present and future. Our commitment to innovation, quality, 
-                  and sustainability drives everything we do.
-                </blockquote>
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-2xl font-heading font-bold text-primary">H</span>
-                  </div>
-                  <div>
-                    <div className="font-heading font-semibold text-foreground">Founder & Principal Engineer</div>
-                    <div className="text-sm text-muted-foreground">Anshul Tyagi</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }
