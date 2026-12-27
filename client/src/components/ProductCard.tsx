@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { boardImage, type Board } from "@/data/boards";
 
 export default function ProductCard({ board }: { board: Board }) {
-  const { slug, title, category, shortDescription } = board;
+  const { slug, title, category, summary } = board;
 
   return (
     <Link
@@ -23,7 +23,7 @@ export default function ProductCard({ board }: { board: Board }) {
         <h3 className="mt-2 text-lg font-medium transition-colors group-hover:text-signal">
           {title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{shortDescription}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
       </div>
     </Link>
   );

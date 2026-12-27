@@ -57,7 +57,7 @@ export default function Home() {
         </figure>
       </section>
 
-      <section id="simulator" className="-scroll-mt-4 border-t border-line">
+      <section id="simulator" tabIndex={-1} className="outline-none -scroll-mt-4 border-t border-line">
         <div className="shell py-16 sm:py-20">
           <h2 className="text-3xl sm:text-4xl">Try to break the pack</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted">
