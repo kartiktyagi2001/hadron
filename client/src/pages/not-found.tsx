@@ -7,12 +7,15 @@ export default function NotFound() {
 
   return (
     <>
-      <PageHeader title="Page not found">
+      <PageHeader title="Page not found" label="Error 404">
         The link may be out of date, or the address may have a typo.
       </PageHeader>
-      <div className="shell pb-20">
-        <Link href="/" className="btn btn-secondary">
+      <div className="shell flex flex-wrap gap-3 pb-20">
+        <Link href="/" className="btn btn-primary">
           Go to the home page
+        </Link>
+        <Link href="/products" className="btn btn-secondary">
+          View the boards
         </Link>
       </div>
     </>

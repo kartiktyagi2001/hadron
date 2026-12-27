@@ -26,12 +26,10 @@ test("every board has both image sizes", () => {
       assert.ok(existsSync(new URL(`../../public/images/boards/${file}`, import.meta.url)), file);
 });
 
-test("cell counts and chemistry add up to the rated voltage", () => {
+test("the cell count is the closest fit for the rated voltage", () => {
   for (const { title, rating } of bmsBoards) {
-    const closest = Math.min(
-      ...rating.cells.map((n) => Math.abs(n * CELL[rating.chemistry].nominal - rating.voltage)),
-    );
-    assert.ok(closest / rating.voltage < 0.08, `${title} is off by ${closest.toFixed(1)} V`);
+    const expected = Math.round(rating.voltage / CELL[rating.chemistry].nominal);
+    assert.ok(rating.cells.includes(expected), `${title} should have ${expected} cells`);
   }
 });
 

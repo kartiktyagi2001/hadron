@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 const links = [
   { path: "/products", label: "Boards" },
   { path: "/about", label: "About" },
-  { path: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
