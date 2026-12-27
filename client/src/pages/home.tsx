@@ -1,60 +1,114 @@
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Award, Check, Shield, Zap } from "lucide-react";
 import BoardAnatomy from "@/components/BoardAnatomy";
 import ProductCard from "@/components/ProductCard";
-import { boards } from "@/data/boards";
+import Stats from "@/components/Stats";
+import { boardImage, boards } from "@/data/boards";
 import { usePageMeta } from "@/lib/usePageMeta";
 import Simulator from "@/simulator/Simulator";
+
+const stats = [
+  { value: "6+", label: "Products Delivered" },
+  { value: "99.9%", label: "Reliability Rate" },
+  { value: "24/7", label: "Support Available" },
+];
+
+const features = [
+  {
+    icon: Shield,
+    title: "Advanced Protection",
+    text: "Comprehensive safety features including over-charge, over-discharge, and short-circuit protection.",
+  },
+  {
+    icon: Zap,
+    title: "High Performance",
+    text: "Engineered for demanding applications with industry-leading current handling capabilities.",
+  },
+  {
+    icon: Award,
+    title: "Proven Reliability",
+    text: "Trusted by leading manufacturers for critical power management applications.",
+  },
+];
+
+const benefits = [
+  "Real-time battery monitoring",
+  "Intelligent cell balancing",
+  "Temperature management",
+  "Remote diagnostics support",
+];
 
 const featured = ["bms-60v-50a", "bms-51v-100a", "bms-12v-20a"];
 
 export default function Home() {
   usePageMeta(
-    "Battery management systems",
-    "Battery management boards for lithium-ion and LiFePO4 packs, from 12 V to 60 V. A portfolio project by Kartik Tyagi.",
+    "Battery Management Systems",
+    "Professional battery management systems for industrial and commercial applications. Li-ion and LiFePO4 BMS boards from 12 V to 60 V, made in India.",
   );
 
   return (
     <>
-      <section className="shell grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[5fr_6fr]">
+      <section className="shell grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_6fr]">
         <div>
-          <h1 className="text-5xl leading-[1.05] [text-wrap:pretty] sm:text-6xl" data-testid="text-hero-title">
-            Battery packs need a safety system
+          <p className="label">Industry-Leading BMS Technology</p>
+          <h1 className="mt-4 text-pretty text-4xl leading-[1.05] sm:text-6xl">
+            Advanced Battery Management Systems
           </h1>
-          <p
-            className="mt-6 max-w-lg text-lg leading-relaxed text-muted"
-            data-testid="text-hero-subtitle"
-          >
-            Hadron made the boards that watch every cell, keep them balanced, and
-            cut the power when something goes wrong.
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+            Engineered for reliability and performance. Trusted by industry leaders for
+            mission-critical power management solutions.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#simulator" className="btn btn-primary">
-              Try the simulator
-            </a>
-            <Link
-              href="/products"
-              className="btn btn-secondary"
-              data-testid="button-explore-products"
-            >
-              View the boards
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/products" className="btn btn-primary">
+              Explore Products
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link href="/contact" className="btn btn-secondary">
+              Contact Us
             </Link>
           </div>
+          <a
+            href="#simulator"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 transition-colors hover:text-signal"
+          >
+            Try the BMS simulator
+          </a>
+          <Stats stats={stats} className="mt-8 grid-cols-3" />
         </div>
         <figure>
           <img
-            src="/images/boards/hero-board.webp"
-            srcSet="/images/boards/hero-board-sm.webp 640w, /images/boards/hero-board.webp 934w"
+            src={boardImage("bms-51v-100a")}
+            srcSet={`${boardImage("bms-51v-100a", "sm")} 640w, ${boardImage("bms-51v-100a")} 1092w`}
             sizes="(min-width: 1024px) 575px, 100vw"
-            alt="Green circuit board with two large chips, capacitors, coils and connectors"
-            width={934}
-            height={608}
+            alt="51.2V 100A Li-Ion BMS Board"
+            width={1092}
+            height={470}
             className="h-auto w-full"
           />
           <figcaption className="label mt-6 border-t border-line pt-3">
-            Fig. 1: Battery management board
+            Fig. 1: 51.2V 100A Li-Ion BMS Board
           </figcaption>
         </figure>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="shell py-16 sm:py-20">
+          <p className="label">Why Choose Us</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl">Engineered for Excellence</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+            Industry-leading battery management solutions designed for reliability and
+            performance.
+          </p>
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="rounded border border-line bg-panel p-6">
+                <Icon className="size-6 text-signal" aria-hidden />
+                <h3 className="mt-4 text-lg font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="simulator" tabIndex={-1} className="outline-none -scroll-mt-4 border-t border-line">
@@ -81,12 +135,12 @@ export default function Home() {
 
       <section className="shell py-16 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-3xl">Boards</h2>
+          <h2 className="text-3xl sm:text-4xl">Featured Products</h2>
           <Link
             href="/products"
             className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-text"
           >
-            See all {boards.length} boards
+            See all {boards.length} products
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
@@ -99,6 +153,38 @@ export default function Home() {
               </li>
             ))}
         </ul>
+      </section>
+
+      <section className="border-t border-line bg-panel">
+        <div className="shell grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Ready to Power Your Project?</h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              Explore our complete range of battery management systems designed for
+              industrial excellence.
+            </p>
+            <ul className="mt-6 grid gap-3">
+              {benefits.map((benefit) => (
+                <li key={benefit} className="flex items-center gap-3">
+                  <Check className="size-5 text-signal" aria-hidden />
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <Link href="/products" className="btn btn-primary mt-8">
+              View All Products
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <img
+            src="/images/photos/lab.webp"
+            alt="A circuit board being tested with probes, a multimeter and oscilloscopes"
+            width={960}
+            height={672}
+            loading="lazy"
+            className="h-auto w-full rounded border border-line"
+          />
+        </div>
       </section>
     </>
   );

@@ -1,119 +1,134 @@
-import { Link } from "wouter";
 import PageHeader from "@/components/PageHeader";
+import Stats from "@/components/Stats";
 import { usePageMeta } from "@/lib/usePageMeta";
 
-const link = "text-text underline underline-offset-4 transition-colors hover:text-signal";
+const stats = [
+  { value: "4+", label: "Years of Excellence" },
+  { value: "10k+", label: "BMS Units Deployed" },
+  { value: "50+", label: "Satisfied Customers" },
+  { value: "100%", label: "Made in India" },
+];
 
-const changes = [
+const values = [
   {
-    title: "A simulator instead of slogans",
-    text: "The first site said the boards were safe. Now you can overload a pack or short it, and see the board cut the power.",
+    title: "Engineering Excellence",
+    text: "Precision-engineered solutions built on decades of expertise in power management.",
+    image: "facility",
   },
   {
-    title: "Specs that agree with each other",
-    text: "One board was listed at both 40 A and 100 A. Each rating is now stored once, voltage limits are calculated, and a test checks that the cell count fits the voltage.",
+    title: "Customer-Centric",
+    text: "Dedicated support and customized solutions to meet unique industrial requirements.",
+    image: "team",
   },
   {
-    title: "Lighter pages",
-    text: "Images on the boards page went from about 41 MB to 0.4 MB.",
+    title: "Quality Assurance",
+    text: "Rigorous testing protocols ensuring reliability in mission-critical applications.",
+    image: "lab",
+  },
+];
+
+const timeline = [
+  {
+    year: "2022",
+    title: "Foundation",
+    text: "Hadron Electronics established with a vision to provide best-in-class battery management technology.",
+  },
+  {
+    year: "2023",
+    title: "Expansion",
+    text: "Launched multiple BMS series and expanded manufacturing capabilities to meet growing demand.",
+  },
+  {
+    year: "2024",
+    title: "Innovation",
+    text: "Introduced intelligent monitoring systems in advanced BMS solutions.",
+  },
+  {
+    year: "2025",
+    title: "Nation-wide Reach",
+    text: "Serving customers across 15+ states with cutting-edge battery management technology.",
   },
 ];
 
 export default function About() {
   usePageMeta(
-    "About this project",
-    "What Hadron Electronics made, and how Kartik Tyagi rebuilt its website.",
+    "About Us",
+    "Hadron Electronics, based in Rewari, Haryana, India, makes professional battery management systems for industrial and commercial applications.",
   );
 
   return (
     <>
-      <PageHeader title="About this project">
-        Hadron Electronics made battery management boards in Rewari, India. The
-        company has closed, and its website is now a portfolio project.
+      <PageHeader label="About Hadron Electronics" title="Powering Innovation in Battery Management">
+        Professional Battery Management Systems for industrial and commercial
+        applications.
       </PageHeader>
 
-      <div className="shell pb-20">
-        <Section title="The company">
-          <p>
-            Lithium batteries can be damaged, or catch fire, if they are
-            overcharged, drained too far or short-circuited. Hadron&rsquo;s boards
-            sat between the battery and whatever it powered, and cut the power
-            when something went wrong.
-          </p>
-          <p>
-            The range had six of these boards, for 12 V to 60 V packs, mostly in
-            backup power supplies, and one development board.{" "}
-            <Link href="/products" className={link}>
-              See the boards
-            </Link>
-          </p>
-        </Section>
+      <div className="shell pb-16 sm:pb-20">
+        <Stats stats={stats} className="grid-cols-2 md:grid-cols-4" />
+      </div>
 
-        <Section title="The website">
-          <p>
-            I&rsquo;m Kartik Tyagi, and I designed and built this site. The first
-            version, from late 2025, was a product catalogue. After the company
-            closed, I rebuilt it to show what the boards actually do.
+      <section className="border-t border-line">
+        <div className="shell py-16 sm:py-20">
+          <h2 className="text-3xl sm:text-4xl">Our Mission</h2>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
+            To empower industries with world-class battery management solutions that
+            ensure safety, efficiency, and reliability. We&rsquo;re committed to driving
+            the transition to sustainable energy through cutting-edge technology and
+            uncompromising quality.
           </p>
-          <ul className="space-y-6 pt-2">
-            {changes.map(({ title, text }) => (
-              <li key={title} className="border-l border-signal pl-5">
-                <h3 className="font-medium text-text">{title}</h3>
-                <p className="mt-1">{text}</p>
+          <ul className="mt-12 grid gap-x-5 gap-y-10 md:grid-cols-3">
+            {values.map(({ title, text, image }) => (
+              <li key={title}>
+                <img
+                  src={`/images/photos/${image}.webp`}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[3/2] w-full rounded border border-line object-cover"
+                />
+                <h3 className="mt-5 text-lg font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
               </li>
             ))}
           </ul>
-          <p className="pt-2">
-            <Link href="/#simulator" className={link}>
-              Try the simulator
-            </Link>
-          </p>
-        </Section>
+        </div>
+      </section>
 
-        <Section title="How it is built">
-          <p>
-            React, TypeScript and Tailwind CSS, built with Vite. It is a static
-            site with no server or database. The simulator&rsquo;s logic is kept
-            apart from the interface, so it can be tested on its own.
+      <section className="border-t border-line">
+        <div className="shell py-16 sm:py-20">
+          <h2 className="text-3xl sm:text-4xl">Our Journey</h2>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            Four years of innovation, growth, and excellence in battery management
+            technology.
           </p>
-        </Section>
+          <ol className="mt-10 border-t border-line">
+            {timeline.map(({ year, title, text }) => (
+              <li
+                key={year}
+                className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[6rem_12rem_1fr]"
+              >
+                <span className="font-mono text-signal">{year}</span>
+                <h3 className="font-medium">{title}</h3>
+                <p className="leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        <Section title="What is real">
-          <p>
-            Voltage and current ratings come from Hadron&rsquo;s own catalogue.
-            Where it gave two currents for one board, I kept the one in the
-            board&rsquo;s name. Values marked &ldquo;typical&rdquo; are standard
-            ones I used where the catalogue was unclear or said nothing.
-          </p>
-          <p>
-            The simulator is a simplified model, and the board images are
-            illustrative.
-          </p>
-        </Section>
-
-        <Section title="Contact" id="contact">
-          <p>Hadron has closed and no longer takes enquiries or orders.</p>
-        </Section>
-      </div>
+      <section className="border-t border-line bg-panel">
+        <figure className="shell py-16 sm:py-20">
+          <blockquote className="max-w-4xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+            &ldquo;At Hadron Electronics, we don&rsquo;t just manufacture battery
+            management systems - we engineer solutions that power the present and
+            future. Our commitment to innovation, quality, and sustainability drives
+            everything we do.&rdquo;
+          </blockquote>
+          <figcaption className="mt-8">
+            <span className="block font-medium">Anshul Tyagi</span>
+            <span className="text-sm text-muted">Founder &amp; Principal Engineer</span>
+          </figcaption>
+        </figure>
+      </section>
     </>
-  );
-}
-
-interface SectionProps {
-  title: string;
-  id?: string;
-  children: React.ReactNode;
-}
-
-function Section({ title, id, children }: SectionProps) {
-  return (
-    <section
-      id={id}
-      tabIndex={id ? -1 : undefined}
-      className="grid gap-4 border-t border-line py-10 outline-none md:grid-cols-[1fr_2fr] md:gap-10 md:py-14"
-    >
-      <h2 className="text-2xl">{title}</h2>
-      <div className="max-w-2xl space-y-4 leading-relaxed text-muted">{children}</div>
-    </section>
   );
 }

@@ -51,7 +51,7 @@ export default function CurrentTrace({ trace }: { trace: number[] }) {
           {spike >= 0 && (
             // Right of the spike the line is flat at zero, so move there once it fits.
             <span
-              className={`label absolute top-1 whitespace-nowrap bg-panel px-1 !text-text ${
+              className={`label absolute top-1 whitespace-nowrap bg-panel px-1 text-text ${
                 spike > TRACE_LENGTH * 0.7 ? "-translate-x-full -ml-1" : "ml-1"
               }`}
               style={{ left: `${(spike / (TRACE_LENGTH - 1)) * 100}%` }}

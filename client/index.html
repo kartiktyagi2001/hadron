@@ -3,23 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Battery management systems – Hadron Electronics</title>
+    <title>Battery Management Systems – Hadron Electronics</title>
     <meta
       name="description"
-      content="Battery management boards for lithium-ion and LiFePO4 packs, from 12 V to 60 V. A portfolio project by Kartik Tyagi."
+      content="Professional battery management systems for industrial and commercial applications. Li-ion and LiFePO4 BMS boards from 12 V to 60 V, made in India."
     />
-    <meta name="theme-color" content="#0A0D0F" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Runs before the page is drawn, so a saved dark choice does not flash light
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#0a0d0f";
+        }
+      } catch {}
+    </script>
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Battery management systems – Hadron Electronics" />
+    <meta property="og:title" content="Battery Management Systems – Hadron Electronics" />
     <meta
       property="og:description"
-      content="Battery management boards for lithium-ion and LiFePO4 packs, from 12 V to 60 V."
+      content="Professional battery management systems for industrial and commercial applications. Li-ion and LiFePO4 BMS boards from 12 V to 60 V, made in India."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>

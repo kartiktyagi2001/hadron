@@ -15,7 +15,7 @@ export default function NotFound() {
           Go to the home page
         </Link>
         <Link href="/products" className="btn btn-secondary">
-          View the boards
+          View our products
         </Link>
       </div>
     </>

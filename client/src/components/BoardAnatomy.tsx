@@ -16,7 +16,7 @@ const parts = [
   },
   {
     name: "Protection chip",
-    text: "Checks voltage, current and temperature against safe limits, and decides when to act.",
+    text: "Checks voltage and current against safe limits, and decides when to act.",
     x: 59.6,
     y: 37.1,
   },
@@ -76,7 +76,7 @@ export default function BoardAnatomy() {
 
 function Marker({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-signal font-mono text-sm font-medium text-ink ring-2 ring-ink">
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-sm text-on-brand ring-2 ring-page">
       {children}
     </span>
   );

@@ -3,14 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --panel: #f4f6f7;
+    --line: #d5dce0;
+    --text: #12181c;
+    --muted: #55626b;
+    --signal: #a16207;
+    --fault: #b0124f;
+  }
+
+  .dark {
     color-scheme: dark;
+    --page: #0a0d0f;
+    --panel: #11161a;
+    --line: #242c32;
+    --text: #eef1f2;
+    --muted: #9ba6ad;
+    --signal: #f5a83c;
+    --fault: #ef4452;
+  }
+
+  html {
     /* Keeps focused content clear of the sticky header */
-    @apply scroll-pt-20 bg-ink;
+    @apply scroll-pt-20 bg-page;
   }
 
   body {
-    @apply bg-ink font-sans text-text antialiased;
+    @apply bg-page font-sans text-text antialiased;
   }
 
   h1,
@@ -23,7 +44,7 @@
   }
 
   ::selection {
-    @apply bg-signal text-ink;
+    @apply bg-brand text-on-brand;
   }
 }
 
@@ -42,7 +63,7 @@
   }
 
   .btn-primary {
-    @apply border-signal bg-signal text-ink hover:border-text hover:bg-text;
+    @apply border-brand bg-brand text-on-brand hover:border-brand-light hover:bg-brand-light;
   }
 
   .btn-secondary {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { CELL, bmsBoards, boards } from "./boards.ts";
+import { CELL, bmsBoards, boardImage, boardPhotos, boards } from "./boards.ts";
 import { type FilterName, filterBoards, filterOptions, readFilters } from "./filterBoards.ts";
 
 const none = { voltage: "", current: "", chemistry: "" };
@@ -20,10 +20,17 @@ test("addresses are unique and unchanged from the original site", () => {
   ]);
 });
 
-test("every board has both image sizes", () => {
-  for (const { slug } of boards)
-    for (const file of [`${slug}.webp`, `${slug}-sm.webp`])
-      assert.ok(existsSync(new URL(`../../public/images/boards/${file}`, import.meta.url)), file);
+test("every product has its card image and photos", () => {
+  for (const board of boards) {
+    assert.ok(board.photos > 0);
+    for (const file of [boardImage(board.slug, "sm"), ...boardPhotos(board)])
+      assert.ok(existsSync(new URL(`../../public${file}`, import.meta.url)), file);
+  }
+});
+
+test("the voltage and current in each title match its rating", () => {
+  for (const { title, rating } of bmsBoards)
+    assert.ok(title.startsWith(`${rating.voltage}V ${rating.current}A `), title);
 });
 
 test("the cell count is the closest fit for the rated voltage", () => {

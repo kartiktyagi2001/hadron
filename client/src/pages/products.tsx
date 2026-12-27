@@ -20,8 +20,8 @@ const fields: { name: FilterName; label: string; format: (value: string) => stri
 
 export default function Products() {
   usePageMeta(
-    "Boards",
-    "Battery management boards for 12 V to 60 V lithium packs, plus a development board.",
+    "Products",
+    "Li-ion and LiFePO4 battery management system boards from 12 V to 60 V, plus electronic development boards.",
   );
 
   // Filters live in the address bar, so they survive Back and can be shared.
@@ -43,15 +43,15 @@ export default function Products() {
 
   return (
     <>
-      <PageHeader title="Boards">
-        Battery management boards for 12 V to 60 V lithium packs, plus a
-        development board for prototyping.
+      <PageHeader label="Product Catalog" title="Battery Management Systems">
+        Professional BMS solutions engineered for reliability, performance, and
+        safety across diverse industrial applications.
       </PageHeader>
 
       <div className="shell pb-20">
         <form
           ref={form}
-          aria-label="Filter boards"
+          aria-label="Filter products"
           onSubmit={(event) => event.preventDefault()}
           className="grid gap-4 sm:grid-cols-3"
         >
@@ -82,7 +82,7 @@ export default function Products() {
 
         <div className="mt-4 flex min-h-11 items-center gap-4 text-sm text-muted">
           <p role="status">
-            {results.length} {results.length === 1 ? "board" : "boards"}
+            {results.length} {results.length === 1 ? "product" : "products"}
           </p>
           {isFiltered(filters) && (
             <button
