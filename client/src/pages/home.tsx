@@ -1,142 +1,198 @@
-import HeroBanner from "@/components/HeroBanner";
-import AnimatedCircuit from "@/components/AnimatedCircuit";
-import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Zap, Award, ArrowRight, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import BoardAnatomy from "@/components/BoardAnatomy";
+import ProductCard from "@/components/ProductCard";
+import Stats from "@/components/Stats";
+import { boardImage, boards } from "@/data/boards";
+import { usePageMeta } from "@/lib/usePageMeta";
+import Simulator from "@/simulator/Simulator";
+
+const stats = [
+  { value: "6+", label: "Products Delivered" },
+  { value: "99.9%", label: "Reliability Rate" },
+  { value: "24/7", label: "Support Available" },
+];
+
+const features = [
+  {
+    image: "protection",
+    alt: "Protection chip on the 12V 20A board",
+    title: "Advanced Protection",
+    text: "Comprehensive safety features including over-charge, over-discharge, and short-circuit protection.",
+  },
+  {
+    image: "power",
+    alt: "Power switches on the 12V 20A board",
+    title: "High Performance",
+    text: "Engineered for demanding applications with industry-leading current handling capabilities.",
+  },
+  {
+    image: "connector",
+    alt: "Cell connector on the 12V 20A board",
+    title: "Proven Reliability",
+    text: "Trusted by leading manufacturers for critical power management applications.",
+  },
+];
+
+const benefits = [
+  "Real-time battery monitoring",
+  "Intelligent cell balancing",
+  "Temperature management",
+  "Remote diagnostics support",
+];
+
+const featured = ["bms-60v-50a", "bms-51v-100a", "bms-12v-20a"];
 
 export default function Home() {
-  const features = [
-    {
-      icon: Shield,
-      title: "Advanced Protection",
-      description: "Comprehensive safety features including over-charge, over-discharge, and short-circuit protection.",
-      gradient: "from-blue-500/10 to-cyan-500/10",
-    },
-    {
-      icon: Zap,
-      title: "High Performance",
-      description: "Engineered for demanding applications with industry-leading current handling capabilities.",
-      gradient: "from-violet-500/10 to-purple-500/10",
-    },
-    {
-      icon: Award,
-      title: "Proven Reliability",
-      description: "Trusted by leading manufacturers for critical power management applications.",
-      gradient: "from-amber-500/10 to-orange-500/10",
-    },
-  ];
-
-  const benefits = [
-    "Real-time battery monitoring",
-    "Intelligent cell balancing",
-    "Temperature management",
-    "Remote diagnostics support",
-  ];
+  usePageMeta(
+    "Battery Management Systems",
+    "Professional battery management systems for industrial and commercial applications. Li-ion and LiFePO4 BMS boards from 12 V to 60 V, made in India.",
+  );
 
   return (
-    <div>
-      <HeroBanner />
-      
-      {/* Features Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-background" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              Why Choose Us
-            </span>
-            <h2 className="text-4xl font-heading font-bold text-foreground mb-4" data-testid="text-features-title">
-              Engineered for Excellence
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Industry-leading battery management solutions designed for reliability and performance.
+    <>
+      <section className="wash">
+        <div className="shell grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_6fr]">
+          <div>
+            <p className="label">Industry-Leading BMS Technology</p>
+            <h1 className="mt-4 text-pretty text-4xl leading-[1.05] sm:text-6xl">
+              Advanced Battery Management Systems
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+              Engineered for reliability and performance. Trusted by industry leaders for
+              mission-critical power management solutions.
             </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ y: -8 }}
-                  className="group"
-                >
-                  <Card className="h-full border-2 hover:border-primary/50 transition-all relative overflow-hidden" data-testid={`card-feature-${index}`}>
-                    <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                    
-                    <CardContent className="p-8 space-y-4 relative">
-                      <div className="w-14 h-14 bg-gradient-to-br from-primary to-primary/70 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-xl group-hover:shadow-primary/30 transition-shadow">
-                        <Icon className="w-7 h-7 text-white" />
-                      </div>
-                      <h3 className="text-2xl font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {feature.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
+            <div className="mt-8 flex gap-3">
+              <Link href="/products" className="btn btn-primary">
+                Explore Products
+              </Link>
+              <Link href="/contact" className="btn btn-secondary">
+                Contact Us
+              </Link>
+            </div>
+            <a
+              href="#simulator"
+              className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4 transition-colors hover:text-signal"
+            >
+              Try the BMS simulator
+            </a>
+            <Stats stats={stats} className="mt-8 grid-cols-3" />
           </div>
-
-          {/* CTA Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-background overflow-hidden">
-              <CardContent className="p-12">
-                <div className="grid md:grid-cols-2 gap-8 items-center">
-                  <div>
-                    <h3 className="text-3xl font-heading font-bold text-foreground mb-4">
-                      Ready to Power Your Project?
-                    </h3>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      Explore our complete range of battery management systems designed for industrial excellence.
-                    </p>
-                    <ul className="space-y-3 mb-6">
-                      {benefits.map((benefit, i) => (
-                        <li key={i} className="flex items-center gap-3">
-                          <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                          <span className="text-foreground">{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href="/products">
-                      <Button size="lg" className="group">
-                        View All Products
-                        <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </Button>
-                    </Link>
-                  </div>
-                  <div className="relative h-64 md:h-full min-h-[300px]">
-                    <AnimatedCircuit />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+          <figure>
+            <img
+              src={boardImage("bms-51v-100a")}
+              srcSet={`${boardImage("bms-51v-100a", "sm")} 640w, ${boardImage("bms-51v-100a")} 1092w`}
+              sizes="(min-width: 1024px) 575px, 100vw"
+              alt="51.2V 100A Li-Ion BMS Board"
+              width={1092}
+              height={470}
+              className="h-auto w-full"
+            />
+            <figcaption className="label mt-6">
+              Fig. 1: 51.2V 100A Li-Ion BMS Board
+            </figcaption>
+          </figure>
         </div>
       </section>
-    </div>
+
+      <section>
+        <div className="shell py-16 sm:py-20">
+          <p className="label">Why Choose Us</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl">Engineered for Excellence</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+            Industry-leading battery management solutions designed for reliability and
+            performance.
+          </p>
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {features.map(({ image, alt, title, text }) => (
+              <li key={title} className="card overflow-hidden">
+                <img
+                  src={`/images/details/${image}.webp`}
+                  alt={alt}
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+                <div className="p-5">
+                  <h3 className="text-lg font-medium">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="simulator" tabIndex={-1} className="-scroll-mt-4 bg-panel">
+        <div className="shell py-16 sm:py-20">
+          <h2 className="text-3xl sm:text-4xl">Try to break the pack</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+            This is a simulated 48 V pack with a 50 A board. Raise the load, unbalance
+            the cells or cause a short circuit, and see how the board reacts.
+          </p>
+          <div className="mt-8">
+            <Simulator />
+          </div>
+          <p className="label mt-4">
+            Fig. 2: Simplified model. Balancing is sped up; on a real board it can take days.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div className="shell py-16 sm:py-20">
+          <BoardAnatomy />
+        </div>
+      </section>
+
+      <section className="shell pb-16 pt-4 sm:pb-20">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-3xl sm:text-4xl">Featured Products</h2>
+          <Link
+            href="/products"
+            className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 transition-colors hover:text-signal"
+          >
+            See all {boards.length} products
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          {boards
+            .filter((board) => featured.includes(board.slug))
+            .map((board) => (
+              <li key={board.slug}>
+                <ProductCard board={board} />
+              </li>
+            ))}
+        </ul>
+      </section>
+
+      <section className="wash">
+        <div className="shell grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Ready to Power Your Project?</h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              Explore our complete range of battery management systems designed for
+              industrial excellence.
+            </p>
+            <ul className="mt-6 grid list-[square] gap-2 pl-5 marker:text-signal">
+              {benefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
+            <Link href="/products" className="btn btn-primary mt-8">
+              View All Products
+            </Link>
+          </div>
+          <img
+            src="/images/photos/lab.webp"
+            alt="A circuit board being tested with probes, a multimeter and oscilloscopes"
+            width={960}
+            height={672}
+            loading="lazy"
+            className="h-auto w-full rounded shadow-card"
+          />
+        </div>
+      </section>
+    </>
   );
 }

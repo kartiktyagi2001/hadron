@@ -1,106 +1,100 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
+import Logo from "@/components/layout/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+
+const links = [
+  { path: "/", label: "Home" },
+  { path: "/about", label: "About" },
+  { path: "/products", label: "Products" },
+  { path: "/contact", label: "Contact" },
+];
 
 export default function Navbar() {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const navLinks = [
-    { path: "/", label: "Home" },
-    { path: "/about", label: "About" },
-    { path: "/products", label: "Products" },
-    { path: "/contact", label: "Contact" },
-  ];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-  const isActive = (path: string) => {
-    if (path === "/" && location === "/") return true;
-    if (path !== "/" && location.startsWith(path)) return true;
-    return false;
+  // A link to the page you are already on goes back to the top
+  const follow = (path: string) => {
+    setOpen(false);
+    if (location !== path) return;
+    window.scrollTo(0, 0);
+    if (open) menuButton.current?.focus({ preventScroll: true });
   };
 
+  const navLinks = links.map(({ path, label }) => {
+    const active = location === path || (path !== "/" && location.startsWith(`${path}/`));
+    return (
+      <Link
+        key={path}
+        href={path}
+        onClick={() => follow(path)}
+        aria-current={active ? "page" : undefined}
+        className={`flex h-11 items-center rounded px-3 text-sm transition-colors hover:text-text ${
+          active ? "bg-panel font-medium text-text" : "text-muted"
+        }`}
+      >
+        {label}
+      </Link>
+    );
+  });
+
+  const contactButton = (
+    <Link href="/contact" onClick={() => follow("/contact")} className="btn btn-primary">
+      Get in Touch
+    </Link>
+  );
+
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" data-testid="link-home" className="flex items-center space-x-2 hover-elevate px-3 py-2 rounded-md -ml-3">
-            <span className="text-xl font-heading font-bold text-primary">HADRON</span>
-            <span className="text-xs font-medium text-muted-foreground">ELECTRONICS</span>
-          </Link>
+    <header className="sticky top-0 z-40 bg-page shadow-bar">
+      <div className="shell flex h-16 items-center justify-between">
+        <Link href="/" onClick={() => follow("/")} className="flex h-11 items-center">
+          <Logo />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                data-testid={`link-${link.label.toLowerCase()}`}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors hover-elevate ${
-                  isActive(link.path)
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-2">
-            <ThemeToggle />
-            <Link href="/contact">
-              <Button data-testid="button-get-in-touch" size="default">
-                Get in Touch
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" data-testid="button-menu">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[280px]">
-                <div className="flex flex-col space-y-4 mt-8">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.path}
-                      href={link.path}
-                      onClick={() => setOpen(false)}
-                      data-testid={`mobile-link-${link.label.toLowerCase()}`}
-                      className={`block px-4 py-2 rounded-md text-base font-medium hover-elevate ${
-                        isActive(link.path)
-                          ? "text-foreground"
-                          : "text-muted-foreground"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                  <Link href="/contact">
-                    <Button
-                      className="w-full mt-4"
-                      onClick={() => setOpen(false)}
-                      data-testid="mobile-button-get-in-touch"
-                    >
-                      Get in Touch
-                    </Button>
-                  </Link>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="hidden md:flex">
+            {navLinks}
+          </nav>
+          <ThemeToggle />
+          <div className="hidden md:block">{contactButton}</div>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="-mr-3 flex h-11 items-center rounded px-3 text-sm font-medium md:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
       </div>
-    </nav>
+
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        hidden={!open}
+        className="md:hidden"
+      >
+        <div className="shell pb-3">
+          {/* The highlight sticks out so the text lines up with the logo */}
+          <div className="-mx-3">{navLinks}</div>
+          <div className="mt-3 grid pb-2">{contactButton}</div>
+        </div>
+      </nav>
+    </header>
   );
 }

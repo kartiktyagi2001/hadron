@@ -1,67 +1,59 @@
 import { Link } from "wouter";
+import Logo from "@/components/layout/Logo";
+import { company } from "@/data/company";
+
+const quickLinks = [
+  { path: "/about", label: "About Us" },
+  { path: "/products", label: "Products" },
+  { path: "/contact", label: "Contact" },
+];
+
+const link = "inline-flex min-h-8 items-center transition-colors hover:text-text";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <span className="text-lg font-heading font-bold text-primary">HADRON</span>
-              <span className="text-xs font-medium text-muted-foreground">ELECTRONICS</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Professional Battery Management Systems for industrial and commercial applications.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-sm font-heading font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">
-                    About Us
-                  </a>
-                </Link>
-              </li>
-              <li>
-                <Link href="/products">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-products">
-                    Products
-                  </a>
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">
-                    Contact
-                  </a>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-sm font-heading font-semibold mb-4">Contact</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Email: management@hadronelectronics.in</li>
-              <li>Phone: +91-9725342297</li>
-              <li>India</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-8 pt-8 border-t text-center">
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} Hadron Electronics. All rights reserved.
+    <footer className="bg-panel text-sm text-muted">
+      <div className="shell grid gap-10 py-12 md:grid-cols-[2fr_1fr_1.5fr]">
+        <div className="text-text">
+          <Logo />
+          <p className="mt-4 max-w-sm leading-relaxed text-muted">
+            Professional Battery Management Systems for industrial and commercial
+            applications.
           </p>
         </div>
+        <nav aria-label="Footer">
+          <h2 className="font-medium text-text">Quick Links</h2>
+          <ul className="mt-3">
+            {quickLinks.map(({ path, label }) => (
+              <li key={path}>
+                <Link href={path} onClick={() => window.scrollTo(0, 0)} className={link}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2 className="font-medium text-text">Contact</h2>
+          <ul className="mt-3">
+            <li>
+              <a href={`mailto:${company.email}`} className={link}>
+                Email: {company.email}
+              </a>
+            </li>
+            <li>
+              <a href={company.phoneLink} className={link}>
+                Phone: {company.phone}
+              </a>
+            </li>
+            <li className="flex min-h-8 items-center">India</li>
+          </ul>
+        </div>
+      </div>
+      <div className="shell">
+        <p className="pb-8">
+          © {new Date().getFullYear()} Hadron Electronics. All rights reserved.
+        </p>
       </div>
     </footer>
   );
