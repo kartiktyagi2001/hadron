@@ -1,5 +1,4 @@
 import { useEffect, useReducer } from "react";
-import { Activity, CircleCheck, CircleOff, TriangleAlert } from "lucide-react";
 import CellChart from "./CellChart";
 import CurrentTrace from "./CurrentTrace";
 import {
@@ -7,6 +6,7 @@ import {
   MAX_LOAD,
   SHORT_CURRENT,
   STEP,
+  SURGE_TIME,
   cellVoltages,
   createPack,
   current,
@@ -17,33 +17,28 @@ import {
   type Status,
 } from "./pack";
 
-const messages: Record<Status, { icon: typeof Activity; tone: string; title: string; text: string }> = {
+const messages: Record<Status, { tone: string; title: string; text: string }> = {
   normal: {
-    icon: CircleCheck,
     tone: "text-text",
     title: "Running normally",
     text: "The load is within the limit and every cell is at the same level.",
   },
   balancing: {
-    icon: Activity,
     tone: "text-signal",
     title: "Balancing cells",
     text: "Some cells hold more charge than others. The board drains the high ones until they all match.",
   },
   "over-limit": {
-    icon: TriangleAlert,
     tone: "text-signal",
     title: "Over the limit",
-    text: `The load is drawing more than ${CURRENT_LIMIT} A. The board allows a short surge before it cuts the power.`,
+    text: `The load is drawing more than ${CURRENT_LIMIT} A. The board will cut the power within ${SURGE_TIME} seconds.`,
   },
   overload: {
-    icon: CircleOff,
     tone: "text-fault",
     title: "Power cut: overload",
     text: `The load stayed above ${CURRENT_LIMIT} A for too long, so the board disconnected the pack. Lower the load, then reconnect.`,
   },
   short: {
-    icon: CircleOff,
     tone: "text-fault",
     title: "Power cut: short circuit",
     text: `Current jumped to ${SHORT_CURRENT} A. The board disconnected the pack in under a millisecond, before the wires could burn.`,
@@ -56,12 +51,22 @@ export default function Simulator() {
 
   useEffect(() => {
     if (settled) return;
-    const clock = setInterval(() => dispatch({ type: "tick" }), STEP * 1000);
-    return () => clearInterval(clock);
+    let frame = 0;
+    let last = 0;
+    let owed = 0; // s of simulated time not yet played
+    const draw = (now: number) => {
+      // The cap stops a long pause, such as a hidden tab, from being replayed
+      if (last) owed = Math.min(owed + (now - last) / 1000, 0.25);
+      last = now;
+      for (; owed >= STEP; owed -= STEP) dispatch({ type: "tick" });
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
   }, [settled]);
 
   const state = status(pack);
-  const { icon: Icon, tone, title, text } = messages[state];
+  const { tone, title, text } = messages[state];
   const voltages = cellVoltages(pack);
   const readings = [
     { name: "Pack voltage", value: `${voltages.reduce((a, b) => a + b).toFixed(1)} V` },
@@ -71,9 +76,9 @@ export default function Simulator() {
   ];
 
   return (
-    <div className="grid overflow-hidden rounded border border-line bg-panel lg:grid-cols-[1fr_20rem]">
+    <div className="grid rounded bg-page shadow-card lg:grid-cols-[1fr_20rem]">
       <div className="min-w-0">
-        <dl className="grid grid-cols-2 border-b border-line sm:grid-cols-4">
+        <dl className="grid grid-cols-2 sm:grid-cols-4">
           {readings.map(({ name, value }) => (
             <div key={name} className="px-4 py-2 sm:px-5 sm:py-4">
               <dt className="label">{name}</dt>
@@ -85,10 +90,10 @@ export default function Simulator() {
         <CurrentTrace trace={pack.trace} />
       </div>
 
-      <div className="flex flex-col border-t border-line lg:border-l lg:border-t-0">
-        <div role="status" className="min-h-36 border-b border-line p-4 sm:p-5 lg:min-h-44">
+      <div className="flex flex-col">
+        <div role="status" className="min-h-36 p-4 sm:p-5 lg:min-h-44">
           <p className="flex items-center gap-2 font-medium">
-            <Icon className={`size-5 shrink-0 ${tone}`} aria-hidden />
+            <SwitchSymbol open={pack.fault !== null} className={tone} />
             {title}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
@@ -127,7 +132,7 @@ export default function Simulator() {
             className="btn btn-secondary px-3"
             onClick={() => dispatch({ type: "unbalance" })}
           >
-            Unbalance cells
+            Unbalance
           </button>
           {/* One button for both, so keyboard focus stays put when it changes */}
           <button
@@ -140,5 +145,17 @@ export default function Simulator() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** The circuit-diagram sign for a switch: closed while power flows, open after a cut. */
+function SwitchSymbol({ open, className }: { open: boolean; className: string }) {
+  return (
+    <svg viewBox="0 0 32 16" className={`h-4 w-8 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+      <path d="M0 11h7M25 11h7" />
+      <circle cx={9} cy={11} r={2} />
+      <circle cx={23} cy={11} r={2} />
+      <path d={open ? "M10.5 9.5 21 2" : "M11 11h10"} />
+    </svg>
   );
 }

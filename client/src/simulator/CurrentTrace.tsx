@@ -15,7 +15,7 @@ export default function CurrentTrace({ trace }: { trace: number[] }) {
         <span>Last {TRACE_LENGTH * STEP} seconds</span>
       </figcaption>
       <div className="mt-3 flex gap-3 sm:mt-4" aria-hidden>
-        <div className="label relative w-10 shrink-0">
+        <div className="label relative w-11 shrink-0">
           {[100, CURRENT_LIMIT, 0].map((amps) => (
             <span
               key={amps}
@@ -26,7 +26,7 @@ export default function CurrentTrace({ trace }: { trace: number[] }) {
             </span>
           ))}
         </div>
-        <div className="relative h-16 flex-1 border-y border-line sm:h-28">
+        <div className="relative h-16 flex-1 border-b border-line sm:h-28">
           <span className="label absolute bottom-1/2 left-0 pb-1">Limit</span>
           <svg
             viewBox={`0 0 ${TRACE_LENGTH - 1} 100`}
@@ -51,7 +51,7 @@ export default function CurrentTrace({ trace }: { trace: number[] }) {
           {spike >= 0 && (
             // Right of the spike the line is flat at zero, so move there once it fits.
             <span
-              className={`label absolute top-1 whitespace-nowrap bg-panel px-1 text-text ${
+              className={`label absolute top-1 whitespace-nowrap bg-page px-1 text-text ${
                 spike > TRACE_LENGTH * 0.7 ? "-translate-x-full -ml-1" : "ml-1"
               }`}
               style={{ left: `${(spike / (TRACE_LENGTH - 1)) * 100}%` }}

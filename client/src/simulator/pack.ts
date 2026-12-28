@@ -9,8 +9,8 @@ export const CURRENT_LIMIT = 50; // A
 export const MAX_LOAD = 80; // A
 export const SHORT_CURRENT = 620; // A
 export const SURGE_TIME = 1.5; // s an overload is tolerated before cut-off
-export const STEP = 0.05; // s per tick
-export const TRACE_LENGTH = 200; // samples, one per tick
+export const STEP = 1 / 60; // s per tick, so motion runs at up to 60 frames a second
+export const TRACE_LENGTH = 600; // samples, one per tick (10 s)
 
 const CELL_VOLTAGE = 3.7; // V at rest
 const CELL_RESISTANCE = 0.0015; // ohm, makes voltage sag under load

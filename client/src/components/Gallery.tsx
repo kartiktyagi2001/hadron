@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const arrow =
-  "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded border border-line bg-page transition-colors hover:border-muted";
+  "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded border border-muted bg-page transition-colors hover:border-text";
 
 /** Product photos, with arrows and thumbnails when there is more than one. */
 export default function Gallery({ images, title }: { images: string[]; title: string }) {
@@ -12,7 +12,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden rounded border border-line bg-panel">
+      <div className="relative aspect-square overflow-hidden rounded bg-panel shadow-card">
         <img
           src={images[selected]}
           alt={many ? `${title}, photo ${selected + 1} of ${images.length}` : title}
@@ -39,7 +39,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
               aria-current={i === selected}
               onClick={() => setSelected(i)}
               className={`size-20 overflow-hidden rounded border-2 transition-colors ${
-                i === selected ? "border-signal" : "border-line hover:border-muted"
+                i === selected ? "border-signal" : "border-transparent hover:border-muted"
               }`}
             >
               <img src={image} alt="" className="h-full w-full object-cover" />

@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { ArrowRight, Award, Check, Shield, Zap } from "lucide-react";
 import BoardAnatomy from "@/components/BoardAnatomy";
 import ProductCard from "@/components/ProductCard";
 import Stats from "@/components/Stats";
@@ -15,17 +14,20 @@ const stats = [
 
 const features = [
   {
-    icon: Shield,
+    image: "protection",
+    alt: "Protection chip on the 12V 20A board",
     title: "Advanced Protection",
     text: "Comprehensive safety features including over-charge, over-discharge, and short-circuit protection.",
   },
   {
-    icon: Zap,
+    image: "power",
+    alt: "Power switches on the 12V 20A board",
     title: "High Performance",
     text: "Engineered for demanding applications with industry-leading current handling capabilities.",
   },
   {
-    icon: Award,
+    image: "connector",
+    alt: "Cell connector on the 12V 20A board",
     title: "Proven Reliability",
     text: "Trusted by leading manufacturers for critical power management applications.",
   },
@@ -48,50 +50,51 @@ export default function Home() {
 
   return (
     <>
-      <section className="shell grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_6fr]">
-        <div>
-          <p className="label">Industry-Leading BMS Technology</p>
-          <h1 className="mt-4 text-pretty text-4xl leading-[1.05] sm:text-6xl">
-            Advanced Battery Management Systems
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-            Engineered for reliability and performance. Trusted by industry leaders for
-            mission-critical power management solutions.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/products" className="btn btn-primary">
-              Explore Products
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href="/contact" className="btn btn-secondary">
-              Contact Us
-            </Link>
+      <section className="wash">
+        <div className="shell grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_6fr]">
+          <div>
+            <p className="label">Industry-Leading BMS Technology</p>
+            <h1 className="mt-4 text-pretty text-4xl leading-[1.05] sm:text-6xl">
+              Advanced Battery Management Systems
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+              Engineered for reliability and performance. Trusted by industry leaders for
+              mission-critical power management solutions.
+            </p>
+            <div className="mt-8 flex gap-3">
+              <Link href="/products" className="btn btn-primary">
+                Explore Products
+              </Link>
+              <Link href="/contact" className="btn btn-secondary">
+                Contact Us
+              </Link>
+            </div>
+            <a
+              href="#simulator"
+              className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4 transition-colors hover:text-signal"
+            >
+              Try the BMS simulator
+            </a>
+            <Stats stats={stats} className="mt-8 grid-cols-3" />
           </div>
-          <a
-            href="#simulator"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 transition-colors hover:text-signal"
-          >
-            Try the BMS simulator
-          </a>
-          <Stats stats={stats} className="mt-8 grid-cols-3" />
+          <figure>
+            <img
+              src={boardImage("bms-51v-100a")}
+              srcSet={`${boardImage("bms-51v-100a", "sm")} 640w, ${boardImage("bms-51v-100a")} 1092w`}
+              sizes="(min-width: 1024px) 575px, 100vw"
+              alt="51.2V 100A Li-Ion BMS Board"
+              width={1092}
+              height={470}
+              className="h-auto w-full"
+            />
+            <figcaption className="label mt-6">
+              Fig. 1: 51.2V 100A Li-Ion BMS Board
+            </figcaption>
+          </figure>
         </div>
-        <figure>
-          <img
-            src={boardImage("bms-51v-100a")}
-            srcSet={`${boardImage("bms-51v-100a", "sm")} 640w, ${boardImage("bms-51v-100a")} 1092w`}
-            sizes="(min-width: 1024px) 575px, 100vw"
-            alt="51.2V 100A Li-Ion BMS Board"
-            width={1092}
-            height={470}
-            className="h-auto w-full"
-          />
-          <figcaption className="label mt-6 border-t border-line pt-3">
-            Fig. 1: 51.2V 100A Li-Ion BMS Board
-          </figcaption>
-        </figure>
       </section>
 
-      <section className="border-t border-line">
+      <section>
         <div className="shell py-16 sm:py-20">
           <p className="label">Why Choose Us</p>
           <h2 className="mt-3 text-3xl sm:text-4xl">Engineered for Excellence</h2>
@@ -100,18 +103,27 @@ export default function Home() {
             performance.
           </p>
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {features.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded border border-line bg-panel p-6">
-                <Icon className="size-6 text-signal" aria-hidden />
-                <h3 className="mt-4 text-lg font-medium">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            {features.map(({ image, alt, title, text }) => (
+              <li key={title} className="card overflow-hidden">
+                <img
+                  src={`/images/details/${image}.webp`}
+                  alt={alt}
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+                <div className="p-5">
+                  <h3 className="text-lg font-medium">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="simulator" tabIndex={-1} className="outline-none -scroll-mt-4 border-t border-line">
+      <section id="simulator" tabIndex={-1} className="-scroll-mt-4 bg-panel">
         <div className="shell py-16 sm:py-20">
           <h2 className="text-3xl sm:text-4xl">Try to break the pack</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted">
@@ -127,21 +139,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line">
+      <section>
         <div className="shell py-16 sm:py-20">
           <BoardAnatomy />
         </div>
       </section>
 
-      <section className="shell py-16 sm:py-20">
+      <section className="shell pb-16 pt-4 sm:pb-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl sm:text-4xl">Featured Products</h2>
           <Link
             href="/products"
-            className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-text"
+            className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 transition-colors hover:text-signal"
           >
             See all {boards.length} products
-            <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
@@ -155,7 +166,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="border-t border-line bg-panel">
+      <section className="wash">
         <div className="shell grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="text-3xl sm:text-4xl">Ready to Power Your Project?</h2>
@@ -163,17 +174,13 @@ export default function Home() {
               Explore our complete range of battery management systems designed for
               industrial excellence.
             </p>
-            <ul className="mt-6 grid gap-3">
+            <ul className="mt-6 grid list-[square] gap-2 pl-5 marker:text-signal">
               {benefits.map((benefit) => (
-                <li key={benefit} className="flex items-center gap-3">
-                  <Check className="size-5 text-signal" aria-hidden />
-                  {benefit}
-                </li>
+                <li key={benefit}>{benefit}</li>
               ))}
             </ul>
             <Link href="/products" className="btn btn-primary mt-8">
               View All Products
-              <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <img
@@ -182,7 +189,7 @@ export default function Home() {
             width={960}
             height={672}
             loading="lazy"
-            className="h-auto w-full rounded border border-line"
+            className="h-auto w-full rounded shadow-card"
           />
         </div>
       </section>

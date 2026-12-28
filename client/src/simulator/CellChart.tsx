@@ -15,7 +15,7 @@ export default function CellChart({ voltages, offsets }: CellChartProps) {
   const lowest = Math.min(...offsets);
 
   return (
-    <figure className="border-b border-line px-4 py-3 sm:px-5 sm:py-4">
+    <figure className="px-4 py-3 sm:px-5 sm:py-4">
       <figcaption className="label flex justify-between gap-4">
         <span>Cell voltage</span>
         <span className="tabular-nums">
@@ -25,7 +25,7 @@ export default function CellChart({ voltages, offsets }: CellChartProps) {
         </span>
       </figcaption>
       <div className="mt-3 flex gap-3 sm:mt-4" aria-hidden>
-        <div className="label relative w-10 shrink-0">
+        <div className="label relative w-11 shrink-0">
           {[3.9, 3.7, 3.5].map((volts) => (
             <span
               key={volts}
@@ -37,7 +37,7 @@ export default function CellChart({ voltages, offsets }: CellChartProps) {
           ))}
         </div>
         <div
-          className="relative flex h-20 flex-1 border-y border-line sm:h-40"
+          className="relative flex h-20 flex-1 sm:h-40"
           // A tapped cell stays shown; only a mouse leaving clears it
           onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(null)}
         >

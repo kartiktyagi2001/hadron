@@ -10,12 +10,12 @@ export default function NotFound() {
       <PageHeader title="Page not found" label="Error 404">
         The link may be out of date, or the address may have a typo.
       </PageHeader>
-      <div className="shell flex flex-wrap gap-3 pb-20">
+      <div className="shell flex gap-3 pb-20">
         <Link href="/" className="btn btn-primary">
-          Go to the home page
+          Go to Home
         </Link>
         <Link href="/products" className="btn btn-secondary">
-          View our products
+          View products
         </Link>
       </div>
     </>

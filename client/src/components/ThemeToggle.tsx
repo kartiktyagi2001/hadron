@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Contrast } from "lucide-react";
 
 /** The site starts in light mode. index.html applies a saved choice before first paint. */
 export default function ThemeToggle() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const Icon = dark ? Sun : Moon;
 
   const toggle = () => {
     const next = !dark;
@@ -12,7 +11,7 @@ export default function ThemeToggle() {
     document.documentElement.classList.toggle("dark", next);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next ? "#0a0d0f" : "#ffffff");
+      ?.setAttribute("content", next ? "#110c08" : "#ffffff");
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
@@ -25,9 +24,9 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex size-11 items-center justify-center rounded text-muted transition-colors hover:text-text"
+      className="flex size-11 items-center justify-center rounded text-muted transition-colors hover:bg-panel hover:text-text"
     >
-      <Icon className="size-5" aria-hidden />
+      <Contrast className="size-5" aria-hidden />
     </button>
   );
 }

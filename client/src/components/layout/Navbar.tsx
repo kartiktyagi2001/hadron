@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import Logo from "@/components/layout/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -43,8 +42,8 @@ export default function Navbar() {
         href={path}
         onClick={() => follow(path)}
         aria-current={active ? "page" : undefined}
-        className={`flex h-11 items-center px-3 text-sm transition-colors hover:text-text ${
-          active ? "font-medium text-text" : "text-muted"
+        className={`flex h-11 items-center rounded px-3 text-sm transition-colors hover:text-text ${
+          active ? "bg-panel font-medium text-text" : "text-muted"
         }`}
       >
         {label}
@@ -59,7 +58,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-page">
+    <header className="sticky top-0 z-40 bg-page shadow-bar">
       <div className="shell flex h-16 items-center justify-between">
         <Link href="/" onClick={() => follow("/")} className="flex h-11 items-center">
           <Logo />
@@ -77,10 +76,9 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label="Menu"
-            className="-mr-3 flex size-11 items-center justify-center rounded md:hidden"
+            className="-mr-3 flex h-11 items-center rounded px-3 text-sm font-medium md:hidden"
           >
-            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>
@@ -89,9 +87,10 @@ export default function Navbar() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-line md:hidden"
+        className="md:hidden"
       >
-        <div className="shell py-3">
+        <div className="shell pb-3">
+          {/* The highlight sticks out so the text lines up with the logo */}
           <div className="-mx-3">{navLinks}</div>
           <div className="mt-3 grid pb-2">{contactButton}</div>
         </div>

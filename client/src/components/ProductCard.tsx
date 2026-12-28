@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { boardImage, type Board } from "@/data/boards";
 
@@ -8,14 +7,14 @@ export default function ProductCard({ board }: { board: Board }) {
   return (
     <Link
       href={`/products/${slug}`}
-      className="group flex h-full flex-col rounded border border-line bg-panel transition-colors hover:border-muted"
+      className="card group flex h-full flex-col"
     >
-      <div className="relative aspect-[4/3] border-b border-line">
+      <div className="relative aspect-[4/3]">
         <img
           src={boardImage(slug, "sm")}
           alt=""
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-contain p-8"
+          className="absolute inset-0 h-full w-full object-contain p-8 pb-4"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -24,9 +23,8 @@ export default function ProductCard({ board }: { board: Board }) {
           {title}
         </h3>
         <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">{summary}</p>
-        <span className="mt-auto flex items-center gap-2 text-sm font-medium">
+        <span className="mt-auto text-sm font-medium underline decoration-signal decoration-2 underline-offset-4">
           View Details
-          <ArrowRight className="size-4" aria-hidden />
         </span>
       </div>
     </Link>

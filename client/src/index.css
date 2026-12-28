@@ -3,26 +3,38 @@
 @tailwind utilities;
 
 @layer base {
+  /* Every shade shares one amber hue; only lightness and strength change.
+     The red for a power cut is the single exception. */
   :root {
     color-scheme: light;
+    --hue: 70;
     --page: #ffffff;
-    --panel: #f4f6f7;
-    --line: #d5dce0;
-    --text: #12181c;
-    --muted: #55626b;
-    --signal: #a16207;
-    --fault: #b0124f;
+    --panel: oklch(0.965 0.018 var(--hue));
+    --wash: oklch(0.93 0.05 var(--hue));
+    --line: oklch(0.86 0.03 var(--hue));
+    --text: oklch(0.2 0.025 var(--hue));
+    --muted: oklch(0.41 0.04 var(--hue));
+    --signal: oklch(0.5 0.105 var(--hue));
+    --fault: oklch(0.47 0.19 12);
+    --shadow: oklch(0.45 0.1 var(--hue) / 0.2);
+
+    /* Filled buttons, the same in both themes */
+    --brand: oklch(0.79 0.16 var(--hue));
+    --brand-light: oklch(0.84 0.125 var(--hue));
+    --on-brand: oklch(0.2 0.025 var(--hue));
   }
 
   .dark {
     color-scheme: dark;
-    --page: #0a0d0f;
-    --panel: #11161a;
-    --line: #242c32;
-    --text: #eef1f2;
-    --muted: #9ba6ad;
-    --signal: #f5a83c;
-    --fault: #ef4452;
+    --page: oklch(0.16 0.012 var(--hue));
+    --panel: oklch(0.205 0.016 var(--hue));
+    --wash: oklch(0.25 0.035 var(--hue));
+    --line: oklch(0.33 0.022 var(--hue));
+    --text: oklch(0.95 0.012 var(--hue));
+    --muted: oklch(0.76 0.025 var(--hue));
+    --signal: oklch(0.79 0.15 var(--hue));
+    --fault: oklch(0.66 0.21 12);
+    --shadow: oklch(0.08 0.02 var(--hue) / 0.6);
   }
 
   html {
@@ -31,7 +43,7 @@
   }
 
   body {
-    @apply bg-page font-sans text-text antialiased;
+    @apply bg-page font-sans text-text;
   }
 
   h1,
@@ -41,6 +53,12 @@
 
   :focus-visible {
     @apply outline outline-2 outline-offset-4 outline-signal;
+  }
+
+  /* Full-width areas draw the ring inside, where it cannot be cut off */
+  main:focus-visible,
+  section:focus-visible {
+    @apply -outline-offset-4;
   }
 
   ::selection {
@@ -58,15 +76,33 @@
     @apply font-mono text-xs text-muted;
   }
 
+  .card {
+    @apply rounded bg-panel shadow-card;
+  }
+
+  /* Amber tint that eases out, so no edge shows where it ends */
+  .wash {
+    background-image: linear-gradient(
+      var(--wash),
+      color-mix(in oklab, var(--wash) 74%, var(--page)) 19%,
+      color-mix(in oklab, var(--wash) 54%, var(--page)) 34%,
+      color-mix(in oklab, var(--wash) 38%, var(--page)) 47%,
+      color-mix(in oklab, var(--wash) 19%, var(--page)) 65%,
+      color-mix(in oklab, var(--wash) 8%, var(--page)) 80%,
+      color-mix(in oklab, var(--wash) 2%, var(--page)) 91%,
+      var(--page)
+    );
+  }
+
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border px-5 text-sm font-medium transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded border px-4 text-sm font-medium transition-colors sm:px-5;
   }
 
   .btn-primary {
-    @apply border-brand bg-brand text-on-brand hover:border-brand-light hover:bg-brand-light;
+    @apply border-signal bg-brand text-on-brand hover:bg-brand-light;
   }
 
   .btn-secondary {
-    @apply border-line text-text hover:border-muted;
+    @apply border-muted bg-page text-text hover:border-text hover:bg-panel;
   }
 }

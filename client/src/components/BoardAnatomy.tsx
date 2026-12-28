@@ -33,9 +33,9 @@ export default function BoardAnatomy() {
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="text-3xl sm:text-4xl">How the board does it</h2>
-        <ol className="mt-8">
+        <ol className="mt-8 grid gap-7">
           {parts.map(({ name, text }, i) => (
-            <li key={name} className="flex gap-4 border-t border-line py-5">
+            <li key={name} className="flex gap-4">
               <Marker>{i + 1}</Marker>
               <div>
                 <h3 className="font-medium">{name}</h3>
@@ -66,7 +66,7 @@ export default function BoardAnatomy() {
             </span>
           ))}
         </div>
-        <figcaption className="label mt-6 border-t border-line pt-3">
+        <figcaption className="label mt-6">
           Fig. 3: 12V 20A board
         </figcaption>
       </figure>

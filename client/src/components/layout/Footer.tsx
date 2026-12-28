@@ -12,7 +12,7 @@ const link = "inline-flex min-h-8 items-center transition-colors hover:text-text
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line text-sm text-muted">
+    <footer className="bg-panel text-sm text-muted">
       <div className="shell grid gap-10 py-12 md:grid-cols-[2fr_1fr_1.5fr]">
         <div className="text-text">
           <Logo />
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="shell">
-        <p className="border-t border-line py-6">
+        <p className="pb-8">
           © {new Date().getFullYear()} Hadron Electronics. All rights reserved.
         </p>
       </div>

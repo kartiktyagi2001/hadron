@@ -62,7 +62,7 @@ export default function Products() {
                 name={name}
                 value={filters[name]}
                 onChange={(event) => setFilter(name, event.target.value)}
-                className="mt-2 block h-11 w-full cursor-pointer rounded border border-line bg-panel px-3 text-base transition-colors hover:border-muted sm:text-sm"
+                className="mt-2 block h-11 w-full cursor-pointer rounded border border-muted bg-page px-3 text-base transition-colors hover:border-text sm:text-sm"
               >
                 <option value="">Any</option>
                 {filterOptions[name].map((value) => (

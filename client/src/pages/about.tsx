@@ -63,12 +63,12 @@ export default function About() {
         applications.
       </PageHeader>
 
-      <div className="shell pb-16 sm:pb-20">
+      <div className="shell pb-10 sm:pb-12">
         <Stats stats={stats} className="grid-cols-2 md:grid-cols-4" />
       </div>
 
-      <section className="border-t border-line">
-        <div className="shell py-16 sm:py-20">
+      <section>
+        <div className="shell py-10 sm:py-12">
           <h2 className="text-3xl sm:text-4xl">Our Mission</h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
             To empower industries with world-class battery management solutions that
@@ -83,7 +83,7 @@ export default function About() {
                   src={`/images/photos/${image}.webp`}
                   alt=""
                   loading="lazy"
-                  className="aspect-[3/2] w-full rounded border border-line object-cover"
+                  className="aspect-[3/2] w-full rounded object-cover shadow-card"
                 />
                 <h3 className="mt-5 text-lg font-medium">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
@@ -93,18 +93,18 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="shell py-16 sm:py-20">
+      <section>
+        <div className="shell py-10 sm:py-12">
           <h2 className="text-3xl sm:text-4xl">Our Journey</h2>
           <p className="mt-5 max-w-2xl leading-relaxed text-muted">
             Four years of innovation, growth, and excellence in battery management
             technology.
           </p>
-          <ol className="mt-10 border-t border-line">
+          <ol className="mt-10 grid gap-8">
             {timeline.map(({ year, title, text }) => (
               <li
                 key={year}
-                className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[6rem_12rem_1fr]"
+                className="grid gap-x-8 gap-y-1 sm:grid-cols-[6rem_12rem_1fr]"
               >
                 <span className="font-mono text-signal">{year}</span>
                 <h3 className="font-medium">{title}</h3>
@@ -115,9 +115,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-panel">
-        <figure className="shell py-16 sm:py-20">
-          <blockquote className="max-w-4xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+      <section>
+        <figure className="shell pb-20 pt-10 sm:pb-24 sm:pt-12">
+          {/* The opening mark hangs left, so the words line up with the name below */}
+          <blockquote className="max-w-4xl -indent-[0.34em] text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
             &ldquo;At Hadron Electronics, we don&rsquo;t just manufacture battery
             management systems - we engineer solutions that power the present and
             future. Our commitment to innovation, quality, and sustainability drives

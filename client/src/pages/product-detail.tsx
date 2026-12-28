@@ -1,5 +1,4 @@
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import Gallery from "@/components/Gallery";
 import { boardPhotos, boards, type Board } from "@/data/boards";
 import { usePageMeta } from "@/lib/usePageMeta";
@@ -28,9 +27,8 @@ function Detail({ board }: { board: Board }) {
     <article className="shell pb-20 pt-6">
       <Link
         href="/products"
-        className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-text"
+        className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 transition-colors hover:text-text"
       >
-        <ArrowLeft className="size-4" aria-hidden />
         Back to Products
       </Link>
 
@@ -44,14 +42,13 @@ function Detail({ board }: { board: Board }) {
           <h1 className="mt-3 text-4xl">{title}</h1>
           <p className="mt-5 leading-relaxed text-muted">{description}</p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex gap-3">
             <Link href="/contact" className="btn btn-primary">
               Request a Quote
-              <ArrowRight className="size-4" aria-hidden />
             </Link>
             {slug === "bms-48v-50a" && (
               <Link href="/#simulator" className="btn btn-secondary">
-                Try it in the simulator
+                Simulate it
               </Link>
             )}
           </div>
@@ -60,7 +57,7 @@ function Detail({ board }: { board: Board }) {
           </p>
 
           {keyFigures && (
-            <dl className="mt-8 grid grid-cols-2 rounded border border-line bg-panel sm:grid-cols-4">
+            <dl className="card mt-8 grid grid-cols-2 sm:grid-cols-4">
               {keyFigures.map(({ name, value }) => (
                 <div key={name} className="px-4 py-3">
                   <dt className="label">{name}</dt>
@@ -74,11 +71,12 @@ function Detail({ board }: { board: Board }) {
           {specs.map((group) => (
             <section key={group.title} className="mt-8">
               <h3 className="font-medium">{group.title}</h3>
-              <dl className="mt-3 border-t border-line text-sm">
+              {/* Row tints stick out so the text stays in line with the heading */}
+              <dl className="-mx-3 mt-2 text-sm">
                 {group.rows.map(([name, value]) => (
                   <div
                     key={name}
-                    className="grid grid-cols-[2fr_3fr] gap-4 border-b border-line py-3"
+                    className="grid grid-cols-[2fr_3fr] gap-4 rounded px-3 py-2.5 odd:bg-panel"
                   >
                     <dt className="text-muted">{name}</dt>
                     <dd>{value}</dd>
